@@ -1,0 +1,36 @@
+name: Windows
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build the app and run the offline tests
+        shell: pwsh
+        run: |
+          $vs = & (Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio\Installer\vswhere.exe') -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64 -no_logo'
+          .\tools\Build.ps1
+          powershell.exe -NoLogo -NoProfile -Sta -File .\tests\Offline.ps1
+          if ($LASTEXITCODE) {throw 'Tests failed'}
+      - name: Check the documentation and release files
+        shell: pwsh
+        run: |
+          .\tests\Docs.ps1
+          .\tools\Package.ps1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: DS3LAN-win-x64
+          path: dist/
+          if-no-files-found: error

@@ -1,0 +1,113 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Name="Window"
+        Title="DS3 LAN  0.1.0" Width="662" MinWidth="580" SizeToContent="Height"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize" Background="#FBFAF7"
+        Foreground="#262623" FontSize="14" FontFamily="Segoe UI, Microsoft YaHei UI"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" AllowDrop="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#212121"/>
+   <Setter Property="BorderBrush" Value="#AFB0AE"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="14,6"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="MinHeight" Value="32"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="frame" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="3" Padding="{TemplateBinding Padding}"
+      Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="frame" Property="BorderBrush" Value="#7B4117"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="frame" Property="BorderBrush" Value="#885116"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="frame" Property="Opacity" Value=".75"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="frame" Property="Opacity" Value=".5"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Button" x:Key="link" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="Padding" Value="6,2"/><Setter Property="Foreground" Value="#86400F"/>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Height" Value="34"/><Setter Property="BorderBrush" Value="#B5B7BA"/>
+   <Setter Property="Padding" Value="8,0"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style x:Key="caption" TargetType="TextBlock">
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <Style TargetType="CheckBox">
+   <Setter Property="VerticalAlignment" Value="Center"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Padding" Value="6,0,0,0"/>
+  </Style>
+  <Style TargetType="RadioButton">
+   <Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Padding" Value="5,0,0,0"/>
+   <Setter Property="Margin" Value="0,0,22,0"/>
+  </Style>
+ </Window.Resources>
+ <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+  <StackPanel x:Name="Body" Background="#FBFAF7">
+   <StackPanel x:Name="Inputs" Margin="24,15,24,0">
+    <DockPanel>
+     <Button DockPanel.Dock="Right" x:Name="Lang" Style="{StaticResource link}" Margin="12,0,0,0"/>
+     <Button DockPanel.Dock="Right" x:Name="Help" Style="{StaticResource link}"/>
+     <TextBlock x:Name="Heading" FontSize="21" FontWeight="SemiBold"/>
+    </DockPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,18,0,16">
+      <RadioButton x:Name="PlayerA" IsChecked="True"/>
+      <RadioButton x:Name="PlayerB"/>
+    </StackPanel>
+    <StackPanel x:Name="Setup">
+     <DockPanel x:Name="InviteRow" Margin="0,0,0,12">
+       <Button DockPanel.Dock="Right" x:Name="ChooseInvite" Margin="9,0,0,0" MinWidth="116"/>
+       <TextBox IsReadOnly="True" IsTabStop="False" x:Name="Invite"/>
+     </DockPanel>
+     <TextBlock x:Name="GameTitle" Style="{StaticResource caption}"/>
+     <DockPanel Margin="0,6,0,5">
+      <Button DockPanel.Dock="Right" x:Name="ChooseGame" Margin="9,0,0,0" MinWidth="116"/>
+      <TextBox x:Name="Game" IsReadOnly="True" IsTabStop="False"/>
+     </DockPanel>
+     <TextBlock x:Name="CopyHint" FontSize="13" Foreground="#625F59"/>
+     <DockPanel Margin="0,12,0,2">
+      <Button x:Name="Nexus" DockPanel.Dock="Right" Style="{StaticResource link}"/>
+      <TextBlock Text="Seamless Co-op 0.1.1" Style="{StaticResource caption}"/>
+     </DockPanel>
+     <DockPanel>
+      <Button DockPanel.Dock="Right" x:Name="ChooseMod" MinWidth="116" Margin="9,0,0,0"/>
+      <TextBox x:Name="Mod" IsReadOnly="True" IsTabStop="False"/>
+     </DockPanel>
+     <StackPanel x:Name="Network" Margin="0,16,0,0">
+      <TextBlock x:Name="NetworkTitle" Style="{StaticResource caption}"/>
+      <ComboBox x:Name="Mode" Margin="0,7,0,0" Height="35" Padding="8,4" VerticalContentAlignment="Center" AutomationProperties.Name="Network">
+        <ComboBoxItem x:Name="Lan" IsSelected="True"/><ComboBoxItem x:Name="Manual"/><ComboBoxItem x:Name="Local"/>
+      </ComboBox>
+      <Grid x:Name="Addresses" Margin="0,9,0,0">
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="15"/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <StackPanel><TextBlock x:Name="HostIP"/><TextBox x:Name="AddressA" AutomationProperties.Name="Host IPv4" Margin="0,4,0,0"/></StackPanel>
+       <StackPanel Grid.Column="2"><TextBlock x:Name="PeerIP"/><TextBox x:Name="AddressB" AutomationProperties.Name="Guest IPv4" Margin="0,4,0,0"/></StackPanel>
+      </Grid>
+     </StackPanel>
+     <TextBlock x:Name="NetHint" Foreground="#625F59" Margin="0,8,0,0"/>
+     <CheckBox x:Name="Dlc" Margin="0,14,0,6"/>
+     <DockPanel><Button x:Name="Parts" DockPanel.Dock="Right" Style="{StaticResource link}"/><CheckBox x:Name="Online" IsChecked="True"/></DockPanel>
+    </StackPanel>
+    <StackPanel x:Name="Installed" Visibility="Collapsed">
+     <TextBlock x:Name="Location" FontSize="13" Foreground="#5C5C5C"/>
+     <TextBlock x:Name="Next" FontSize="15" Margin="0,12,0,12"/>
+     <WrapPanel>
+      <Button x:Name="Share" Margin="0,0,8,8"/>
+      <Button x:Name="Browse" Margin="0,0,8,8"/>
+      <Button x:Name="Check" Margin="0,0,8,8"/>
+      <Button x:Name="Test" Margin="0,0,0,8"/>
+     </WrapPanel>
+     <TextBlock x:Name="TestHint" Foreground="#625F59" Margin="0,6,0,0"/>
+    </StackPanel>
+   </StackPanel>
+   <Border Background="#F0EFEA" BorderBrush="#D7D5CD" BorderThickness="0,1,0,0" Padding="24,15" Margin="0,20,0,0">
+    <DockPanel>
+     <Button x:Name="Go" IsDefault="True" DockPanel.Dock="Right" MinWidth="138" Padding="12,8" Foreground="#FFFEF9" Background="#303231" Margin="16,0,0,0" FontWeight="SemiBold"/>
+     <TextBlock x:Name="Status" VerticalAlignment="Center" FontSize="13" Foreground="#454642" AutomationProperties.LiveSetting="Polite"/>
+    </DockPanel>
+   </Border>
+  </StackPanel>
+ </ScrollViewer>
+</Window>

@@ -10,7 +10,10 @@ $archive=Join-Path $OutDir 'DS3LAN-win-x64.zip'
 $items=@('DS3LAN.exe','README.md','README.en.md','CHANGELOG.md','LICENSE','THIRD_PARTY.md',
     'parts.csv','templates/game-1.15.2.csv',
     'docs/SETUP.md','docs/SETUP.en.md','docs/TESTS.md','docs/assets/host-zh.png','docs/assets/host-en.png',
-    'docs/assets/guest-zh.png','docs/assets/guest-en.png')
+    'docs/assets/remote-zh.png','docs/assets/remote-en.png','docs/assets/local-zh.png','docs/assets/local-en.png',
+    'docs/assets/guest-zh.png','docs/assets/guest-en.png',
+    'docs/assets/ready-zh.png','docs/assets/ready-en.png','docs/assets/transfer.svg',
+    'docs/index.html','docs/site.css','docs/site.js')
 Copy-Item -LiteralPath "$root\build\DS3LAN.exe" -Destination $OutDir
 $zip=[IO.Compression.ZipFile]::Open($archive,'Create')
 try {

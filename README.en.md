@@ -1,33 +1,48 @@
 # DS3 LAN
 
-[简体中文](README.md) · [Setup and troubleshooting](docs/SETUP.en.md) · [Tests](docs/TESTS.md#english) · [Playing on Android? Use GameHub Co-op](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/README.en.md)
+[简体中文](README.md) · [Manual](docs/SETUP.en.md) · [Illustrated guide](https://sanssssssssssssssss.github.io/ds3-lan-coop/?lang=en) · [Troubleshooting](docs/SETUP.en.md#fix) · [Android and Windows](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/README.en.md)
 
-Install Dark Souls III Seamless Co-op on two Windows PCs. The host sends a small `Invite.ds3lan` file. The second player drops it into the app to use the same room settings.
+Play Dark Souls III with a friend on two Windows PCs. Both players sign in to Steam to start the game. Rooms use your LAN or Tailscale. Check for **App Ver. 1.15.2** and **Regulation Ver. 1.35** on both title screens.
 
-**[Download DS3LAN.exe](https://github.com/Sanssssssssssssssss/ds3-lan-coop/releases/latest/download/DS3LAN.exe)** · [Get Seamless Co-op 0.1.1](https://www.nexusmods.com/darksouls3/mods/1895?tab=files) · [SHA-256](https://github.com/Sanssssssssssssssss/ds3-lan-coop/releases/latest/download/SHA256SUMS)
+**[Download DS3LAN.exe](https://github.com/Sanssssssssssssssss/ds3-lan-coop/releases/latest/download/DS3LAN.exe)** · [Get Seamless Co-op 0.1.1](https://www.nexusmods.com/darksouls3/mods/1895?tab=files) · [Checksums](https://github.com/Sanssssssssssssssss/ds3-lan-coop/releases/latest/download/SHA256SUMS)
 
-Steam must be signed in for the game's ownership check. Room discovery uses the LAN. Use Tailscale to connect across networks. Requires the Steam release of Dark Souls III **1.15.2**, regulation **1.35**.
+<img src="docs/assets/transfer.svg" width="100%" alt="Host A installs first and sends Invite.ds3lan privately to guest B.">
+
+**Have an invite?** [Start as guest B](https://sanssssssssssssssss.github.io/ds3-lan-coop/?lang=en&role=guest#play). **Played together before?** Open the original app, select your usual role and click **Play**. [Find an existing character](docs/SETUP.en.md#returning)
+
+## Choose a network before installing
+
+On each PC, place both downloads in a new folder outside the game. Keep the mod ZIP intact. The app looks for the Steam installation. Allow **28 GB** per PC and about 20 MB of component downloads.
+
+**Same LAN**　A keeps **Same LAN**. Leave the addresses blank.
+
+**Different networks**　[Connect both PCs to Tailscale](docs/SETUP.en.md#tailscale). A chooses **Manual IPv4 addresses / Tailscale** and enters A on the left, B on the right.
+
+**One PC**　[Run the local test](docs/SETUP.en.md#local) with two copies. The invitation only works on this machine.
 
 ## First session
 
-On each PC, put `DS3LAN.exe` and the original mod ZIP in a new folder. Set aside 28 GB per PC. Open the app and confirm the detected game path.
+1. **Host A** selects DLC only if both players own and installed both expansions. Click **Install**, then **Show invite**. Send only `Invite.ds3lan` privately to B. It contains the room password.
+2. **Guest B** drops the invite into the app. Check that **Guest B** is selected, match the host’s DLC setting and click **Install**.
+3. **Both players** quit the game and click **Test link** at the same time. Once both sides confirm the exchange, click **Play**. Look for `Seamless Co-op v0.1.1` on both title screens.
 
-1. **Host A** — On the same LAN, click **Install**. Select both DLCs only if both players own and installed them. Click **Show invite** and send `Invite.ds3lan` privately to your teammate.
-2. **Guest B** — Drop the invite into the app. Match the host’s DLC setting and click **Install**.
-3. **Both** — With the game closed, click **Test link** at the same time. After the test, click **Play** and look for `Seamless Co-op v0.1.1` on the title screen.
+<details>
+<summary>Compare the two windows · Same LAN, base game</summary>
 
-<img src="docs/assets/host-en.png" width="580" alt="Host setup on the same LAN with the game and mod ZIP selected">
+**Host A**
 
-Rest at the first bonfire in the Cemetery of Ash if you just started. The host uses the **Crystalline Pendant** and the guest uses the **Stone Pendant**. Next time, open the same app and click **Play**.
+<img src="docs/assets/host-en.png" width="560" alt="Host using Same LAN with DLC unchecked.">
 
-## Existing characters
+**Guest B**
 
-Keep your original `Lan-A` or `Lan-B` folder and your saves. A uses `.p1a` and B uses `.p2b`. Creating another team can hide your previous characters. Only send the invite to your teammate. It contains your room password.
+<img src="docs/assets/guest-en.png" width="560" alt="The invitation asks the guest to leave DLC unchecked.">
 
-[Different networks](docs/SETUP.en.md#tailscale) · [Offline files](docs/SETUP.en.md#offline) · [Local test](docs/SETUP.en.md#local) · [Troubleshooting](docs/SETUP.en.md#fix) · [Restore](docs/SETUP.en.md#restore)
+</details>
 
-## Test scope
+## Meet at a bonfire
 
-Two independent installs on one Windows PC created, discovered and joined a test lobby, then exchanged messages. A live session between characters and remote play on two physical PCs are still unverified. The app is unsigned.
+With a new character, rest at the first bonfire in the Cemetery of Ash. **A** opens the world with the purple **Crystalline Pendant**. **B** joins with the grey **Stone Pendant**. Meet at the same bonfire and check that each of you can see the other move.
 
-[Build and test](https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [Dependencies](THIRD_PARTY.md) · [MIT](LICENSE)
+Two processes on one PC found a test room, joined it and exchanged messages. Live gameplay on two physical PCs and longer sessions still need testing. [Test results](docs/TESTS.md#english)
+
+Windows x64 · .NET Framework 4.8 · Unsigned app · [Offline setup](docs/SETUP.en.md#offline) · [Backups and removal](docs/SETUP.en.md#restore) · [Dependencies](THIRD_PARTY.md) · [Build](https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)

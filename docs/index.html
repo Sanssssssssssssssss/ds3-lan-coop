@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="lan">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>DS3 LAN · 联机指南</title>
+  <meta name="description" content="两台 Windows 电脑用 DS3 LAN 安装、发邀请和测试连接。">
+  <link rel="stylesheet" href="./site.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 3 32 15 20 27 8 15Z M20 13 32 25 20 37 8 25Z"/><path d="M20 15v10"/></svg>DS3 LAN</h1>
+    <nav><a href="#help" data-en="Help">排错</a><a class="git" href="https://github.com/Sanssssssssssssssss/ds3-lan-coop">GitHub</a><button type="button" id="lang">English</button></nav>
+  </div>
+</header>
+<main class="wrap" id="play" data-peer="guest">
+  <noscript><a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.md" data-href-en="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.en.md" data-en="Read the full guide">打开完整图文手册</a> · <a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.en.md">English manual</a></noscript>
+  <div class="mast">
+    <div class="tabs" role="group" aria-label="Guide">
+        <button type="button" data-role="host" aria-pressed="false" data-en="Host A">房主 A</button>
+        <button type="button" data-role="guest" aria-pressed="false" data-en="Guest B">队友 B</button>
+        <button type="button" data-role="returning" aria-pressed="false" data-en="Resume">继续玩</button>
+    </div>
+    <small>v0.1.0 &nbsp; / &nbsp; DS3 1.15.2</small>
+  </div>
+  <div class="spread">
+    <div class="instructions">
+    <article data-for="host" aria-labelledby="title-host">
+      <h2 id="title-host" data-en="Set up a team">建队，发邀请</h2>
+      <p class="intro" data-net="lan remote" data-en="Host A sets up first. Each player needs the game, installer and mod ZIP. Allow 28 GB per PC.">房主 A 在自己的电脑上安装。队友也需要游戏、安装器和无缝 ZIP。每台预留 28 GB。</p>
+      <p class="intro" data-net="local" data-en="Use a fresh folder with 56 GB free for two copies on this PC.">本机测试要装两份游戏。准备一个空文件夹，预留 56 GB。</p>
+      <ol>
+      <li>
+        <h3 data-en="Get both files">准备两个文件</h3>
+        <p data-en="Launch your own Steam copy. Check for App Ver. 1.15.2 and Regulation Ver. 1.35, quit and back up your saves.">每人从自己的 Steam 库启动一次。核对标题上的应用版本 1.15.2、规则 1.35，退出并备份存档。</p><div class="files"><a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop/releases/latest/download/DS3LAN.exe" class="primary" data-en="Download DS3LAN.exe">下载 DS3LAN.exe</a><a href="https://www.nexusmods.com/darksouls3/mods/1895?tab=files" class="secondary" data-en="Seamless Co-op 0.1.1 ZIP">无缝联机 0.1.1 ZIP</a></div>
+        <small data-en="Windows x64 · .NET Framework 4.8 · Unsigned">Windows x64 · .NET Framework 4.8 · 未签名</small> · <a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop/releases/latest/download/SHA256SUMS" data-en="SHA256">校验值</a><p data-en="Put both downloads in a new folder outside the game. Keep the ZIP intact. Open DS3LAN.exe and check the original game and mod ZIP. Drop either missing file into the window.">在游戏目录外新建文件夹，放入两个文件，保留 ZIP。打开 DS3LAN.exe，核对游戏和无缝 ZIP。没找到时把对应文件拖进窗口。</p>
+      </li>
+      <li>
+        <h3 data-en="Choose a network before installing">安装前选好网络</h3>
+        <div class="switch" role="group" aria-label="Network">
+        <button type="button" data-mode="lan" aria-pressed="false" data-en="Same LAN">同一局域网</button>
+        <button type="button" data-mode="remote" aria-pressed="false" data-en="Remote">异地</button>
+        <button type="button" data-mode="local" aria-pressed="false" data-en="One PC">本机测试</button>
+        </div>
+        <div data-net="lan"><p data-en="Select Host A and keep Same LAN. Connect both PCs to the same router and leave the addresses blank.">选「房主 A」，保留「同一局域网」。两台电脑连同一路由器即可，地址留空。</p></div><div data-net="remote"><p data-en="Connect both PCs to Tailscale. Each player runs tailscale ip -4. B sends the result privately to A. Under Manual IPv4 addresses / Tailscale, enter A on the left and B on the right.">两人都连上 Tailscale。在各自电脑上运行 tailscale ip -4，B 把结果私发给 A。A 选「指定 IPv4 地址 / Tailscale」，左边填 A，右边填 B。</p><a href="https://tailscale.com/download" data-en="Get Tailscale">下载 Tailscale</a> · <a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.md#tailscale" data-href-en="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.en.md#tailscale" data-en="Test both addresses">互测地址</a></div><div data-net="local"><p data-en="Allow 56 GB in a fresh folder. Select Host A → Two instances on this PC. This invite only works on the current PC.">在一个新目录里预留 56 GB，选「房主 A → 本机双开测试」。本机邀请只能在这台电脑上使用。</p></div>
+      </li>
+      <li data-net="lan remote">
+        <h3 data-en="Send B the invite">只把邀请发给 B</h3>
+        <p data-en="Select DLC only if both players own and installed both expansions. Click Install. When it finishes, click Show invite.">双方都拥有并装好两部 DLC 才勾选。点「安装联机版」，完成后点「定位邀请文件」。</p><p class="note" data-en="Send Lan-A\Invite.ds3lan privately. It contains the room password.">私发 Lan-A\Invite.ds3lan 给队友。文件含房间密码。</p><button class="copy" type="button" data-copy="guide" data-en="Copy guest guide link">复制队友指南链接</button>
+      </li>
+      <li data-net="lan remote">
+        <h3 data-en="Click Test link together">两人同时点「测试连接」</h3>
+        <p data-en="Close the game. Select your roles and click Test link at the same time. Allow about 45 seconds. Both windows should say “Two players exchanged test messages”.">先退出游戏。两端选各自身份，约好同时点。最多等约 45 秒，两边都应显示「测试房间已有两人，已双向确认」。</p><p data-en="The test lobby closes automatically. Sign in to Steam, click Play and use the pendants below to meet in game.">测试结束会自动退房。两人登录 Steam，点「启动游戏」，再用下面的吊坠会合。</p>
+      </li>
+      <li data-net="local">
+        <h3 data-en="Install B in the same window">在同一窗口安装 B</h3>
+        <p data-en="Click Install. Switch to Guest B and check for Lan-A\Invite.ds3lan. Match the DLC selection and click Install again.">点「安装联机版」。完成后切换到「队友 B」，确认已选中 Lan-A\Invite.ds3lan。按 A 的选择核对 DLC，再点「安装联机版」。</p>
+      </li>
+      <li data-net="local">
+        <h3 data-en="Click Test link once">点一次「测试连接」</h3>
+        <p data-en="Leave the game closed. Two test processes try to join one lobby. “Two players exchanged test messages” confirms the round trip. This test runs without launching the game.">保持游戏关闭。两个测试进程会尝试进同一个房间。看到「已双向确认」说明消息往返成功。这一步不启动游戏。</p><a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.md#local" data-href-en="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.en.md#local" data-en="Local test details">本机测试说明</a>
+      </li>
+      </ol>
+    </article>
+    <article data-for="guest" aria-labelledby="title-guest">
+      <h2 id="title-guest" data-en="Join with an invite">用邀请加入</h2>
+      <p class="intro" data-en="Ask Host A for Invite.ds3lan. It supplies the network settings and room password. Set aside 28 GB on your PC.">请房主 A 发来 Invite.ds3lan。工具会从邀请读取网络设置和密码。自己的电脑预留 28 GB。</p>
+      <ol>
+      <li>
+        <h3 data-en="Get both files">准备两个文件</h3>
+        <p data-en="Launch your own Steam copy. Check for App Ver. 1.15.2 and Regulation Ver. 1.35, quit and back up your saves.">每人从自己的 Steam 库启动一次。核对标题上的应用版本 1.15.2、规则 1.35，退出并备份存档。</p><div class="files"><a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop/releases/latest/download/DS3LAN.exe" class="primary" data-en="Download DS3LAN.exe">下载 DS3LAN.exe</a><a href="https://www.nexusmods.com/darksouls3/mods/1895?tab=files" class="secondary" data-en="Seamless Co-op 0.1.1 ZIP">无缝联机 0.1.1 ZIP</a></div>
+        <small data-en="Windows x64 · .NET Framework 4.8 · Unsigned">Windows x64 · .NET Framework 4.8 · 未签名</small> · <a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop/releases/latest/download/SHA256SUMS" data-en="SHA256">校验值</a><p data-en="Put both downloads in a new folder outside the game. Keep the ZIP intact. Open DS3LAN.exe and check the original game and mod ZIP. Drop either missing file into the window.">在游戏目录外新建文件夹，放入两个文件，保留 ZIP。打开 DS3LAN.exe，核对游戏和无缝 ZIP。没找到时把对应文件拖进窗口。</p>
+      </li>
+      <li>
+        <h3 data-en="Drop Invite.ds3lan into the app">把 Invite.ds3lan 拖进窗口</h3>
+        <div data-net="remote"><p data-en="Stay connected to Tailscale. Check that A used your current Tailscale IPv4.">保持 Tailscale 在线。请确认房主填的是你当前的 Tailscale IPv4 地址。</p></div><p data-en="You can also use Guest B → Select invite… Check the invite filename at the top and look for Lan-B\Game at the end of the install path.">也可以点「队友 B → 选择邀请…」。顶部应显示邀请文件名，下方安装目录应以 Lan-B\Game 结尾。</p>
+      </li>
+      <li>
+        <h3 data-en="Match the host’s DLC setting">按邀请确认 DLC</h3>
+        <p data-en="Read the prompt under the mod ZIP. Leave DLC off for the base game or check it for both expansions. Click Install. Tell A when the button changes to Play.">看无缝 ZIP 下方的提示。基础版留空，双 DLC 必须自己勾选。点「安装联机版」，等按钮变为「启动游戏」后通知 A。</p>
+      </li>
+      <li>
+        <h3 data-en="Click Test link together">两人同时点「测试连接」</h3>
+        <p data-en="Close the game. Select your roles and click Test link at the same time. Allow about 45 seconds. Both windows should say “Two players exchanged test messages”.">先退出游戏。两端选各自身份，约好同时点。最多等约 45 秒，两边都应显示「测试房间已有两人，已双向确认」。</p><p data-en="The test lobby closes automatically. Sign in to Steam, click Play and use the pendants below to meet in game.">测试结束会自动退房。两人登录 Steam，点「启动游戏」，再用下面的吊坠会合。</p>
+      </li>
+      </ol>
+    </article>
+    <article data-for="returning" aria-labelledby="title-returning">
+      <h2 id="title-returning" data-en="Resume with the same teammate">和上次的队友继续玩</h2>
+      <p class="intro" data-en="Open your previous setup folder. A uses Lan-A and B uses Lan-B.">找到上次的工具目录。A 用 Lan-A，B 用 Lan-B。</p>
+      <ol>
+      <li>
+        <h3 data-en="Select your previous role">选回自己的身份</h3>
+        <p data-en="Open the original DS3LAN.exe and select A or B as before. When Play appears, sign in to Steam and continue.">打开原来目录里的 DS3LAN.exe。选上次的 A 或 B。看到「启动游戏」就可以登录 Steam 继续。</p>
+      </li>
+      <li>
+        <h3 data-en="Check an old invite if unsure">拿不准时，用旧邀请核对</h3>
+        <p data-en="A clicks Show invite. B drops the file into the installed app. “Already installed with this invite” confirms the match. If it differs, find the original app folder first.">A 点「定位邀请文件」，B 把邀请拖进已安装的工具。提示「已使用这份邀请安装」就能接着玩。若显示另一份邀请，先找到原目录。</p><p class="note" data-en="Keep your original profiles and saves. A uses .p1a saves and B uses .p2b.">保留原来的身份和存档。A 的存档后缀为 .p1a，B 为 .p2b。</p><a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.md#restore" data-href-en="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.en.md#restore" data-en="Back up and restore">备份与恢复</a>
+      </li>
+      </ol>
+    </article>
+    </div>
+    <aside>
+    <div data-for="host">
+    <figure data-net="lan">
+      <button type="button" class="zoom"><img class="screen" src="assets/host-zh.png" data-shot="host" alt="房主 A · 同一局域网，基础版" data-alt-en="Host A · Same LAN, base game"></button>
+      <figcaption><span data-en="Host A · Same LAN, base game">房主 A · 同一局域网，基础版</span><small data-en="Enlarge">点图放大</small></figcaption>
+    </figure>
+    <figure data-net="remote">
+      <button type="button" class="zoom"><img class="screen" src="assets/remote-zh.png" data-shot="remote" alt="房主 A · 左边填自己，右边填队友" data-alt-en="Host A · Your address on the left, B on the right"></button>
+      <figcaption><span data-en="Host A · Your address on the left, B on the right">房主 A · 左边填自己，右边填队友</span><small data-en="Enlarge">点图放大</small></figcaption>
+    </figure>
+    <figure data-net="local">
+      <button type="button" class="zoom"><img class="screen" src="assets/local-zh.png" data-shot="local" alt="本机双开测试 · 先安装 A" data-alt-en="One PC · Install A first"></button>
+      <figcaption><span data-en="One PC · Install A first">本机双开测试 · 先安装 A</span><small data-en="Enlarge">点图放大</small></figcaption>
+    </figure>
+    </div>
+    <figure data-for="guest">
+      <button type="button" class="zoom"><img class="screen" src="assets/guest-zh.png" data-shot="guest" alt="队友 B · 已导入同一份基础版邀请" data-alt-en="Guest B · Matching base game invite"></button>
+      <figcaption><span data-en="Guest B · Matching base game invite">队友 B · 已导入同一份基础版邀请</span><small data-en="Enlarge">点图放大</small></figcaption>
+    </figure>
+    <figure data-for="returning">
+      <button type="button" class="zoom"><img class="screen" src="assets/ready-zh.png" data-shot="ready" alt="房主 A · 已安装的联机副本" data-alt-en="Host A · Installed copy"></button>
+      <figcaption><span data-en="Host A · Installed copy">房主 A · 已安装的联机副本</span><small data-en="Enlarge">点图放大</small></figcaption>
+    </figure>
+      <div class="refs">
+        <a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.md" data-href-en="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.en.md" data-en="Full manual">完整手册</a> · <a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.md#restore" data-href-en="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.en.md#restore" data-en="Back up and restore">备份与恢复</a>
+      </div>
+    </aside>
+  </div>
+  <section class="meet" id="meet" data-skip-local>
+    <h2 data-en="Meet at a bonfire">在篝火会合</h2>
+    <p data-en="Look for Seamless Co-op v0.1.1 on both title screens. Load your characters. With a new character, rest at the first bonfire in the Cemetery of Ash.">两边标题都显示 Seamless Co-op v0.1.1 后，各自进入角色。新角色先在灰烬墓地第一个篝火休息。</p>
+    <div class="items">
+      <div><i></i><small data-en="1　A hosts first">1　A 先开房</small><strong data-en="Crystalline Pendant">结晶吊坠</strong><span data-en="Purple pendant">Crystalline Pendant</span></div>
+      <div><i></i><small data-en="2　B joins">2　B 再加入</small><strong data-en="Stone Pendant">石质吊坠</strong><span data-en="Grey pendant">Stone Pendant</span></div>
+    </div>
+    <p data-en="Take turns moving by the same bonfire. Make sure both players can see each other move. Use the Rusted Pendant to leave, then save and quit.">在同一个篝火旁轮流走几步，确认双方都能看到对方移动。离开时用锈蚀吊坠，再从菜单保存退出。</p>
+  </section>
+  <section id="help">
+    <h2 data-en="Troubleshooting">遇到问题</h2>
+      <details>
+        <summary data-en="The game or mod ZIP is missing">工具没找到游戏或无缝 ZIP</summary>
+        <p data-en="Use Browse local files in Steam. Drop the clean Game folder into the app and use the complete 0.1.1 ZIP. The first install downloads about 20 MB of components.">从 Steam 的「浏览本地文件」找到干净的 Game 文件夹，拖进窗口。无缝 ZIP 请用 0.1.1 的完整原包。首次还会下载约 20 MB 组件。</p><a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.md#offline" data-href-en="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.en.md#offline" data-en="Offline setup">离线安装</a>
+      </details>
+      <details>
+        <summary data-en="Test link times out or shows a number">测试连接超时，或只显示一串数字</summary>
+        <p data-en="Check for one A and one B, a matching invitation and a shared network. Test together with the game closed. Guest Wi-Fi may isolate the two PCs.">确认一台是 A，另一台是 B。核对邀请和两人的网络，在游戏关闭时同时测试。使用访客 Wi-Fi 时，设备之间可能无法直接通信。</p><a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.md#codes" data-href-en="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.en.md#codes" data-en="Look up an error code">按错误代码查</a> · <a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.md#fix" data-href-en="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.en.md#fix" data-en="Check your network">检查网络</a>
+      </details>
+      <details>
+        <summary data-en="The test passed but the host is missing">测试通过了，进游戏找不到人</summary>
+        <p data-en="The test uses RoomCheck.exe. Check the mod version on both title screens, ask A to open the world and check the private network firewall rule for DarkSoulsIII.exe.">测试使用 RoomCheck.exe。实际游玩时，确认两边标题都显示无缝版本，A 已经开房，并检查防火墙是否允许 DarkSoulsIII.exe 在专用网络通信。</p><a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.md#fix" data-href-en="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/SETUP.en.md#fix" data-en="Check lobby discovery">排查房间发现</a>
+      </details>
+  </section>
+  <section class="record">
+    <h3 data-en="Test coverage">实测到哪一步</h3><p data-en="Two processes on one PC found a lobby, joined and exchanged messages. Character sync and extended play on two physical PCs still need testing.">同一电脑的两个测试进程已完成找房、加入和消息收发。两台实体电脑上的角色同步和长时间游玩仍待验证。</p><a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/TESTS.md" data-href-en="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/docs/TESTS.md#english" data-en="Test results">测试记录</a>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop">GitHub</a>
+  <a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop/releases/latest" data-en="Releases">版本与下载</a>
+  <a id="offline" href="./guide.zip" download hidden data-en="Offline guide ZIP">下载离线指南 ZIP</a>
+  <a href="https://sanssssssssssssssss.github.io/ds3-gamehub-coop/" data-href-en="https://sanssssssssssssssss.github.io/ds3-gamehub-coop/?lang=en" data-en="Android and Windows">手机和电脑联机</a>
+</footer>
+<dialog id="viewer">
+  <form method="dialog"><button data-en="Close">关闭</button></form>
+  <img alt="">
+</dialog>
+<div id="feedback" role="status"></div>
+</body>
+</html>

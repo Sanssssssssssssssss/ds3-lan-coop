@@ -1,0 +1,174 @@
+:root {
+  color-scheme: light dark;
+  --paper: #faf8f3;
+  --ink: #202320;
+  --muted: #565953;
+  --line: #d3d2ca;
+  --accent: #974019;
+  --tone: #802e0e;
+  --soft: #f3e9dc;
+  --mark: #ffbe82;
+  --deep: #262322;
+}
+:root[data-theme="lan"] {
+  --paper: #f7f9f7;
+  --accent: #00675f;
+  --tone: #00534f;
+  --soft: #deeeeb;
+  --mark: #81e4cd;
+  --deep: #14292b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #191a1a;
+    --ink: #f1efe9;
+    --muted: #c3bfb7;
+    --line: #474843;
+    --accent: #ffbd8d;
+    --tone: #ffceaa;
+    --soft: #392b23;
+  }
+  :root[data-theme="lan"] {
+    --paper: #111b1b;
+    --accent: #84dece;
+    --tone: #a2eadb;
+    --soft: #193635;
+  }
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.72 system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
+  overflow-wrap: anywhere;
+}
+.wrap { width: min(1096px, 91%); margin-inline: auto }
+a { color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+button, .files a { font: inherit; cursor: pointer; color: inherit; border: 0; padding: 0; background: none }
+button, a { touch-action: manipulation }
+:focus-visible { outline: 3px solid #4285cf; outline-offset: 4px }
+h1,h2,h3,p,figure,ol,pre { margin: 0 }
+h1,h2,h3 { line-height: 1.32; text-wrap: balance }
+h1 { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; letter-spacing: -.03em }
+h1 svg { color: var(--mark); flex: none }
+h2 { font-size: clamp(1.7rem, 3.1vw, 2.25rem); letter-spacing: -.032em }
+h3 { font-size: 1.14rem; margin-bottom: 8px }
+small, .refs, footer { color: var(--muted); font-size: .89rem }
+p { margin: 8px 0 }
+.top { background: var(--deep); color: #fffaf3 }
+.top .wrap, nav, .mast, .tabs, .files, .filename, figcaption, footer { display: flex; align-items: center; gap: 16px }
+.top .wrap, .mast, figcaption { justify-content: space-between }
+.top .wrap { min-height: 68px }
+nav { font-size: .93rem; gap: 26px }
+nav a { color: inherit; text-decoration: none }
+nav button, nav a { padding: 10px 0 }
+nav button, nav a:hover { color: var(--mark) }
+.mast { border-bottom: 1px solid var(--line) }
+.tabs { gap: clamp(22px, 4vw, 44px) }
+.tabs button { min-height: 62px; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent }
+.tabs button[aria-pressed=true], .tabs button:hover { color: var(--accent); border-color: currentColor }
+.spread { display: grid; grid-template-columns: 1.13fr 1fr; gap: 6.5%; align-items: start; margin: 40px 0 }
+.instructions, aside { min-width: 0 }
+.intro { color: var(--muted); margin: 12px 0 24px; text-wrap: pretty }
+ol { list-style: none; padding: 0; counter-reset: step }
+li { border-top: 1px solid var(--line); position: relative; padding: 23px 0 20px 48px; counter-increment: step }
+li:last-child { padding-bottom: 0 }
+li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0; top: 23px;
+  font: 600 1.15rem/1.4 ui-monospace, Consolas, monospace;
+  color: var(--accent);
+}
+.files, .filename { flex-wrap: wrap; gap: 8px; margin: 14px 0 6px }
+.files a, .copy, .switch button {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 5px; border: 1px solid var(--accent);
+  padding: 8px 13px; min-height: 44px;
+  text-decoration: none; font-size: .92rem; font-weight: 600; color: var(--accent);
+}
+.files .primary, .switch button[aria-pressed=true] { background: var(--accent); color: var(--paper) }
+.files a:hover, .switch button:hover, .copy:hover { box-shadow: 0 0 0 1px var(--accent) }
+.copy { margin-top: 5px }
+.filename code { margin-right: 8px; font-size: .98rem }
+.switch { display: flex; flex-wrap: wrap; gap: 5px; margin-block: 16px 12px }
+.switch button { border-color: var(--line); padding-inline: 11px }
+li small, li a { font-size: .93rem }
+.files + small + a { white-space: nowrap }
+.note { color: var(--tone); padding: 10px 14px; background: var(--soft); border-left: 3px solid var(--accent) }
+aside { position: sticky; top: 24px }
+.zoom { display: block; width: 100%; cursor: zoom-in }
+.screen { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px }
+figcaption { margin: 12px 0; gap: 8px; color: var(--muted); font-size: .9rem }
+figcaption small { color: var(--accent); flex-shrink: 0 }
+.refs { padding-top: 14px; border-top: 1px solid var(--line) }
+.tree { background: var(--deep); color: #fffaf3; border-radius: 6px; padding: clamp(16px, 3vw, 30px) }
+.tree pre { font: 1rem/1.85 Consolas, monospace; white-space: pre-wrap; margin-top: 12px }
+.tree b { color: var(--mark) }
+section { padding: 32px 0 }
+section h2 { font-size: 1.55rem; margin-bottom: 16px }
+.meet { background: var(--deep); color: #fffaf3; padding-inline: clamp(18px, 4vw, 42px); border-radius: 7px }
+.meet p { max-width: 70ch; color: #dedfda }
+.items { display: grid; grid-template-columns: 1fr 1fr; margin: 20px 0; padding: 20px 0; border-block: 1px solid #ffffff3d; gap: 24px }
+.items div { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 22px }
+.items i { grid-row: span 3; width: 15px; height: 23px; transform: rotate(30deg) skewY(25deg); color: #cfb0fa; background: currentColor; border: 3px double var(--deep); margin: 8px }
+.items div + div i { color: #bec9cc }
+.items small { color: var(--mark); font-weight: 600 }
+.items strong { font-size: 1.22rem }
+.items span { color: #dedfda; font-size: .94rem }
+#help { scroll-margin-top: 12px }
+details { border-top: 1px solid var(--line) }
+details:last-of-type { border-bottom: 1px solid var(--line) }
+details[open] { padding-bottom: 18px }
+details p, .record p { max-width: 78ch }
+summary { display: flex; justify-content: space-between; font-weight: 600; cursor: pointer; gap: 15px; padding: 15px 0 }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; color: var(--accent) }
+details[open] summary::after { content: "−" }
+.record { padding-top: 0; color: var(--muted); font-size: .95rem }
+.record h3 { color: var(--ink); font-size: 1.03rem }
+footer { border-top: 1px solid var(--line); flex-wrap: wrap; padding: 28px 0 42px }
+#feedback:not(:empty) { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 24px; border-radius: 4px }
+dialog { padding: 0; background: var(--paper); border: 0; max-width: 96vw; max-height: 95vh; color: inherit }
+dialog::backdrop { background: #080e11ce }
+dialog form { text-align: right; position: sticky; top: 0; background: var(--paper) }
+dialog button { padding: 10px 20px; font-weight: 600 }
+dialog img { display: block; width: min(95vw, 125vh); height: auto }
+@media (max-width: 835px) {
+  .wrap { width: min(92%, 640px) }
+  .spread { display: block; margin-top: 26px }
+  aside { position: static; margin-top: 25px }
+  .items { grid-template-columns: 1fr }
+  dialog img { width: max(92vw, 710px); max-width: none }
+  dialog form { width: 100%; position: sticky; left: 0 }
+}
+@media (max-width: 560px) {
+  .wrap { width: calc(100% - 36px) }
+  .top .wrap { min-height: 56px; gap: 8px }
+  h1 { gap: 5px; font-size: 1rem }
+  h1 svg { width: 26px }
+  nav { gap: 13px; font-size: .88rem; flex-shrink: 0 }
+  .git, .mast small { display: none }
+  .tabs { justify-content: space-between; width: 100%; gap: 0 }
+  .tabs button { min-height: 53px; font-size: .94rem }
+  li { padding: 20px 0 15px }
+  li::before { font-size: 1rem; top: 21px }
+  h3 { font-size: 1.09rem }
+  li h3 { padding-left: 33px }
+  .files a { width: 100% }
+  .switch button { padding: 7px 9px; font-size: .88rem }
+  .items div { column-gap: 12px }
+  .items i { width: 12px; height: 17px }
+  .meet { padding-block: 22px }
+  footer { column-gap: 14px; row-gap: 10px }
+}
+@media (max-height: 630px) { aside { position: static } }
+@media print {
+  .spread { display: block }
+  aside { position: static; max-width: 420px }
+  li, figure, .meet { break-inside: avoid }
+  .tabs button[aria-pressed=false], .copy, .switch button[aria-pressed=false], nav, #feedback { display: none }
+}
